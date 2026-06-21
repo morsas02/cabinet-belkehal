@@ -1,0 +1,78 @@
+{% extends 'base.html' %}
+{% block title %}Tableau de bord - Cabinet Dr. Belkehal{% endblock %}
+{% block page_title %}Tableau de bord{% endblock %}
+
+{% block content %}
+<div class="row g-3 mb-4">
+    <div class="col-md-3">
+        <div class="card stat-card bleu p-3">
+            <div class="text-muted small">Patients total</div>
+            <div class="fs-2 fw-bold text-primary">{{ total_patients }}</div>
+            <div class="small"><i class="bi bi-people"></i> Inscrits</div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card stat-card vert p-3">
+            <div class="text-muted small">RDV aujourd'hui</div>
+            <div class="fs-2 fw-bold text-success">{{ rdv_aujourd_hui }}</div>
+            <div class="small"><i class="bi bi-calendar-check"></i> {{ aujourd_hui|date:"d/m/Y" }}</div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card stat-card rouge p-3">
+            <div class="text-muted small">Factures impayées</div>
+            <div class="fs-2 fw-bold text-danger">{{ factures_impayes }}</div>
+            <div class="small"><i class="bi bi-exclamation-circle"></i> À régler</div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card stat-card jaune p-3">
+            <div class="text-muted small">Cabinet</div>
+            <div class="fs-5 fw-bold text-warning">Dr. Belkehal</div>
+            <div class="small"><i class="bi bi-tooth"></i> Chirurgien-dentiste</div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-3">
+    <div class="col-md-7">
+        <div class="card p-3">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <h6 class="fw-bold mb-0"><i class="bi bi-calendar3 me-2 text-primary"></i>RDV d'aujourd'hui</h6>
+                <a href="{% url 'rendezvous:ajouter' %}" class="btn btn-sm btn-primary"><i class="bi bi-plus"></i> Nouveau</a>
+            </div>
+            {% if rdv_list %}
+                <div class="list-group list-group-flush">
+                {% for rdv in rdv_list %}
+                    <div class="list-group-item px-0">
+                        <div class="d-flex justify-content-between">
+                            <div>
+                                <strong>{{ rdv.date_heure|time:"H:i" }}</strong>
+                                — <a href="{% url 'patients:detail' rdv.patient.pk %}">{{ rdv.patient }}</a>
+                                <div class="text-muted small">{{ rdv.motif }}</div>
+                            </div>
+                            <span class="badge badge-statut-{{ rdv.statut }} rounded-pill align-self-center">{{ rdv.get_statut_display }}</span>
+                        </div>
+                    </div>
+                {% endfor %}
+                </div>
+            {% else %}
+                <p class="text-muted text-center py-3"><i class="bi bi-calendar-x"></i> Aucun rendez-vous aujourd'hui</p>
+            {% endif %}
+        </div>
+    </div>
+    <div class="col-md-5">
+        <div class="card p-3">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <h6 class="fw-bold mb-0"><i class="bi bi-lightning me-2 text-warning"></i>Actions rapides</h6>
+            </div>
+            <div class="d-grid gap-2">
+                <a href="{% url 'patients:ajouter' %}" class="btn btn-outline-primary"><i class="bi bi-person-plus me-2"></i>Nouveau patient</a>
+                <a href="{% url 'rendezvous:ajouter' %}" class="btn btn-outline-success"><i class="bi bi-calendar-plus me-2"></i>Nouveau RDV</a>
+                <a href="{% url 'patients:liste' %}" class="btn btn-outline-secondary"><i class="bi bi-search me-2"></i>Rechercher patient</a>
+                <a href="{% url 'facturation:liste' %}" class="btn btn-outline-danger"><i class="bi bi-receipt me-2"></i>Voir les factures</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,55 @@
+{% extends 'base.html' %}
+{% block title %}{{ patient }}{% endblock %}
+{% block page_title %}Fiche patient{% endblock %}
+
+{% block content %}
+<div class="row g-3">
+    <div class="col-md-4">
+        <div class="card p-3">
+            <div class="text-center mb-3">
+                <div style="font-size:3rem">👤</div>
+                <h5 class="fw-bold">{{ patient }}</h5>
+                <span class="badge bg-primary">{{ patient.get_sexe_display }}</span>
+                {% if patient.age %}<span class="badge bg-secondary">{{ patient.age }} ans</span>{% endif %}
+            </div>
+            <ul class="list-group list-group-flush small">
+                <li class="list-group-item"><i class="bi bi-telephone me-2"></i>{{ patient.telephone|default:"—" }}</li>
+                <li class="list-group-item"><i class="bi bi-geo-alt me-2"></i>{{ patient.adresse|default:"—" }}</li>
+                <li class="list-group-item"><i class="bi bi-droplet me-2"></i>{{ patient.groupe_sanguin|default:"—" }}</li>
+                <li class="list-group-item"><i class="bi bi-calendar me-2"></i>{{ patient.date_naissance|date:"d/m/Y"|default:"—" }}</li>
+            </ul>
+            <div class="d-grid gap-2 mt-3">
+                <a href="{% url 'patients:modifier' patient.pk %}" class="btn btn-outline-secondary btn-sm"><i class="bi bi-pencil me-1"></i>Modifier</a>
+                <a href="{% url 'rendezvous:ajouter' %}?patient={{ patient.pk }}" class="btn btn-outline-success btn-sm"><i class="bi bi-calendar-plus me-1"></i>Nouveau RDV</a>
+                <a href="{% url 'soins:dossier' patient.pk %}" class="btn btn-outline-primary btn-sm"><i class="bi bi-file-medical me-1"></i>Dossier médical</a>
+                <a href="{% url 'facturation:creer' patient.pk %}" class="btn btn-outline-warning btn-sm"><i class="bi bi-receipt me-1"></i>Créer facture</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-8">
+        {% if patient.antecedents %}
+        <div class="card p-3 mb-3">
+            <h6 class="fw-bold"><i class="bi bi-clipboard-pulse me-2 text-danger"></i>Antécédents</h6>
+            <p class="mb-0 small">{{ patient.antecedents }}</p>
+        </div>
+        {% endif %}
+        {% if patient.allergies %}
+        <div class="card p-3 mb-3">
+            <h6 class="fw-bold"><i class="bi bi-exclamation-triangle me-2 text-warning"></i>Allergies</h6>
+            <p class="mb-0 small">{{ patient.allergies }}</p>
+        </div>
+        {% endif %}
+        <div class="card p-3">
+            <h6 class="fw-bold mb-3"><i class="bi bi-calendar3 me-2 text-primary"></i>Derniers RDV</h6>
+            {% for rdv in patient.rendez_vous.all|slice:":5" %}
+                <div class="d-flex justify-content-between border-bottom pb-2 mb-2 small">
+                    <span>{{ rdv.date_heure|date:"d/m/Y H:i" }} — {{ rdv.motif }}</span>
+                    <span class="badge badge-statut-{{ rdv.statut }}">{{ rdv.get_statut_display }}</span>
+                </div>
+            {% empty %}
+                <p class="text-muted small">Aucun rendez-vous</p>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+{% block title %}Nouvelle facture{% endblock %}
+{% block page_title %}Créer une facture — {{ patient }}{% endblock %}
+
+{% block content %}
+<div class="card p-4" style="max-width:600px">
+    <form method="post">
+        {% csrf_token %}
+        <div class="mb-3">
+            <label class="form-label">Consultations liées</label>
+            {{ form.consultations }}
+        </div>
+        <div class="row g-3">
+            <div class="col-6">
+                <label class="form-label">Montant total (DZD)</label>
+                {{ form.montant_total }}
+            </div>
+            <div class="col-6">
+                <label class="form-label">Montant payé (DZD)</label>
+                {{ form.montant_paye }}
+            </div>
+            <div class="col-12">
+                <label class="form-label">Statut</label>
+                {{ form.statut }}
+            </div>
+            <div class="col-12">
+                <label class="form-label">Notes</label>
+                {{ form.notes }}
+            </div>
+        </div>
+        <div class="mt-4 d-flex gap-2">
+            <button type="submit" class="btn btn-primary"><i class="bi bi-check-circle me-1"></i>Créer facture</button>
+            <a href="{% url 'patients:detail' patient.pk %}" class="btn btn-outline-secondary">Annuler</a>
+        </div>
+    </form>
+</div>
+{% endblock %}

@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+{% block title %}Dossier - {{ patient }}{% endblock %}
+{% block page_title %}Dossier médical — {{ patient }}{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <a href="{% url 'patients:detail' patient.pk %}" class="btn btn-outline-secondary btn-sm"><i class="bi bi-arrow-left me-1"></i>Retour</a>
+    <a href="{% url 'soins:ajouter_consultation' patient.pk %}" class="btn btn-primary btn-sm"><i class="bi bi-plus me-1"></i>Nouvelle consultation</a>
+</div>
+<div class="card p-3">
+    <h6 class="fw-bold mb-3"><i class="bi bi-file-medical me-2 text-primary"></i>Historique des consultations</h6>
+    {% if consultations %}
+        <div class="table-responsive">
+        <table class="table table-hover align-middle">
+            <thead class="table-light">
+                <tr><th>Date</th><th>Dent</th><th>Acte</th><th>Diagnostic</th><th>Traitement</th><th>Coût</th></tr>
+            </thead>
+            <tbody>
+            {% for c in consultations %}
+                <tr>
+                    <td class="small">{{ c.date|date:"d/m/Y" }}</td>
+                    <td>{% if c.dent %}<span class="badge bg-light text-dark">{{ c.dent }}</span>{% else %}—{% endif %}</td>
+                    <td class="small">{{ c.acte|default:"—" }}</td>
+                    <td class="small">{{ c.diagnostic|truncatechars:50 }}</td>
+                    <td class="small">{{ c.traitement|truncatechars:50 }}</td>
+                    <td><strong>{{ c.cout }} DZD</strong></td>
+                </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+        </div>
+    {% else %}
+        <p class="text-muted text-center py-4"><i class="bi bi-file-earmark-x"></i> Aucune consultation enregistrée</p>
+    {% endif %}
+</div>
+{% endblock %}

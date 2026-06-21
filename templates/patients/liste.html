@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+{% block title %}Patients{% endblock %}
+{% block page_title %}Liste des patients{% endblock %}
+
+{% block content %}
+<div class="card p-3">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <form class="d-flex gap-2" method="get">
+            <input type="text" name="q" value="{{ query }}" placeholder="Rechercher..." class="form-control">
+            <button class="btn btn-outline-primary"><i class="bi bi-search"></i></button>
+        </form>
+        <a href="{% url 'patients:ajouter' %}" class="btn btn-primary"><i class="bi bi-person-plus me-1"></i> Nouveau</a>
+    </div>
+    <table class="table table-hover align-middle">
+        <thead class="table-light">
+            <tr>
+                <th>#</th><th>Nom</th><th>Prénom</th><th>Tél</th><th>Âge</th><th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for p in patients %}
+            <tr>
+                <td class="text-muted small">{{ p.pk }}</td>
+                <td><strong>{{ p.nom }}</strong></td>
+                <td>{{ p.prenom }}</td>
+                <td>{{ p.telephone|default:"—" }}</td>
+                <td>{{ p.age|default:"—" }} ans</td>
+                <td>
+                    <a href="{% url 'patients:detail' p.pk %}" class="btn btn-sm btn-outline-primary"><i class="bi bi-eye"></i></a>
+                    <a href="{% url 'patients:modifier' p.pk %}" class="btn btn-sm btn-outline-secondary"><i class="bi bi-pencil"></i></a>
+                    <a href="{% url 'soins:dossier' p.pk %}" class="btn btn-sm btn-outline-success"><i class="bi bi-file-medical"></i></a>
+                </td>
+            </tr>
+        {% empty %}
+            <tr><td colspan="6" class="text-center text-muted py-4">Aucun patient trouvé</td></tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

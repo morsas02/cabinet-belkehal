@@ -1,0 +1,55 @@
+{% extends 'base.html' %}
+{% block title %}Rendez-vous{% endblock %}
+{% block page_title %}Rendez-vous{% endblock %}
+
+{% block content %}
+<div class="row g-3">
+    <div class="col-md-7">
+        <div class="card p-3">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <h6 class="fw-bold mb-0"><i class="bi bi-calendar-day me-2 text-primary"></i>Aujourd'hui — {{ aujourd_hui|date:"d/m/Y" }}</h6>
+                <a href="{% url 'rendezvous:ajouter' %}" class="btn btn-sm btn-primary"><i class="bi bi-plus"></i> Nouveau</a>
+            </div>
+            {% if rdv_today %}
+                <div class="list-group list-group-flush">
+                {% for rdv in rdv_today %}
+                    <div class="list-group-item px-0">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div>
+                                <strong class="text-primary">{{ rdv.date_heure|time:"H:i" }}</strong>
+                                — <a href="{% url 'patients:detail' rdv.patient.pk %}">{{ rdv.patient }}</a>
+                                <div class="text-muted small">{{ rdv.motif }}</div>
+                            </div>
+                            <div class="d-flex gap-1 align-items-center">
+                                <span class="badge badge-statut-{{ rdv.statut }}">{{ rdv.get_statut_display }}</span>
+                                <a href="{% url 'rendezvous:modifier' rdv.pk %}" class="btn btn-xs btn-outline-secondary btn-sm py-0 px-1"><i class="bi bi-pencil"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                {% endfor %}
+                </div>
+            {% else %}
+                <p class="text-center text-muted py-3">Aucun RDV aujourd'hui</p>
+            {% endif %}
+        </div>
+    </div>
+    <div class="col-md-5">
+        <div class="card p-3">
+            <h6 class="fw-bold mb-3"><i class="bi bi-calendar-week me-2 text-success"></i>Prochains RDV</h6>
+            {% if rdv_a_venir %}
+                {% for rdv in rdv_a_venir %}
+                <div class="d-flex justify-content-between border-bottom pb-2 mb-2 small">
+                    <div>
+                        <div class="fw-bold">{{ rdv.date_heure|date:"d/m/Y H:i" }}</div>
+                        <div>{{ rdv.patient }} — {{ rdv.motif }}</div>
+                    </div>
+                    <a href="{% url 'rendezvous:modifier' rdv.pk %}" class="btn btn-sm btn-outline-secondary py-0"><i class="bi bi-pencil"></i></a>
+                </div>
+                {% endfor %}
+            {% else %}
+                <p class="text-muted small text-center">Aucun RDV à venir</p>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}Cabinet Dr. Belkehal{% endblock %}</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css" rel="stylesheet">
+    <style>
+        :root { --bleu: #0d6efd; --blanc: #f8f9fa; }
+        body { background: #f4f6fb; }
+        .sidebar {
+            min-height: 100vh;
+            background: linear-gradient(180deg, #1a2a4a 0%, #0d6efd 100%);
+            padding-top: 20px;
+        }
+        .sidebar .nav-link { color: rgba(255,255,255,0.8); border-radius: 8px; margin: 2px 8px; }
+        .sidebar .nav-link:hover, .sidebar .nav-link.active { background: rgba(255,255,255,0.2); color: #fff; }
+        .sidebar .brand { color: #fff; font-size: 1.1rem; font-weight: 700; padding: 10px 16px 20px; }
+        .sidebar .brand span { color: #90caff; }
+        .main-content { padding: 24px; }
+        .card { border: none; border-radius: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.07); }
+        .stat-card { border-left: 4px solid; }
+        .stat-card.bleu { border-color: #0d6efd; }
+        .stat-card.vert { border-color: #198754; }
+        .stat-card.rouge { border-color: #dc3545; }
+        .stat-card.jaune { border-color: #ffc107; }
+        .badge-statut-prevu { background-color: #cfe2ff; color: #0d6efd; }
+        .badge-statut-confirme { background-color: #d1e7dd; color: #198754; }
+        .badge-statut-annule { background-color: #f8d7da; color: #dc3545; }
+        .badge-statut-termine { background-color: #e2e3e5; color: #6c757d; }
+        .topbar { background: #fff; border-bottom: 1px solid #e9ecef; padding: 12px 24px; }
+    </style>
+</head>
+<body>
+<div class="d-flex">
+    <!-- Sidebar -->
+    <div class="sidebar d-flex flex-column" style="width:240px; min-width:240px;">
+        <div class="brand">
+            🦷 Cabinet<br><span>Dr. Belkehal</span>
+        </div>
+        <nav class="nav flex-column">
+            <a class="nav-link {% if request.resolver_match.url_name == 'dashboard' %}active{% endif %}" href="{% url 'dashboard' %}">
+                <i class="bi bi-speedometer2 me-2"></i> Tableau de bord
+            </a>
+            <a class="nav-link {% if 'patients' in request.path %}active{% endif %}" href="{% url 'patients:liste' %}">
+                <i class="bi bi-people me-2"></i> Patients
+            </a>
+            <a class="nav-link {% if 'rendezvous' in request.path %}active{% endif %}" href="{% url 'rendezvous:liste' %}">
+                <i class="bi bi-calendar3 me-2"></i> Rendez-vous
+            </a>
+            <a class="nav-link {% if 'facturation' in request.path %}active{% endif %}" href="{% url 'facturation:liste' %}">
+                <i class="bi bi-receipt me-2"></i> Facturation
+            </a>
+        </nav>
+        <div class="mt-auto p-3">
+            <a href="{% url 'logout' %}" class="nav-link text-white-50 small">
+                <i class="bi bi-box-arrow-right me-1"></i> Déconnexion
+            </a>
+        </div>
+    </div>
+
+    <!-- Main -->
+    <div class="flex-grow-1">
+        <div class="topbar d-flex justify-content-between align-items-center">
+            <h6 class="mb-0 text-muted">{% block page_title %}{% endblock %}</h6>
+            <span class="text-muted small"><i class="bi bi-person-circle me-1"></i>{{ request.user.get_full_name|default:request.user.username }}</span>
+        </div>
+        <div class="main-content">
+            {% if messages %}
+                {% for message in messages %}
+                    <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+                        {{ message }}
+                        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                    </div>
+                {% endfor %}
+            {% endif %}
+            {% block content %}{% endblock %}
+        </div>
+    </div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

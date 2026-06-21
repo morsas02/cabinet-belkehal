@@ -1,0 +1,6 @@
+*.pyc
+__pycache__/
+cabinet.db
+staticfiles/
+.env
+*.sqlite3

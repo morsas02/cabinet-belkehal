@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+{% block title %}Facture #{{ facture.pk }}{% endblock %}
+{% block page_title %}Facture #{{ facture.pk }}{% endblock %}
+
+{% block content %}
+<div class="card p-4" style="max-width:600px">
+    <div class="d-flex justify-content-between mb-4">
+        <div>
+            <h5 class="fw-bold">🦷 Cabinet Dr. Belkehal</h5>
+            <div class="text-muted small">Chirurgien-dentiste — Oran</div>
+        </div>
+        <div class="text-end">
+            <div class="small text-muted">Facture #{{ facture.pk }}</div>
+            <div class="small">{{ facture.date_emission|date:"d/m/Y" }}</div>
+        </div>
+    </div>
+    <div class="mb-3 p-3 bg-light rounded">
+        <strong>Patient:</strong> {{ facture.patient }}<br>
+        <span class="text-muted small">{{ facture.patient.telephone }}</span>
+    </div>
+    <table class="table">
+        <tbody>
+            <tr><td>Montant total</td><td class="text-end fw-bold">{{ facture.montant_total }} DZD</td></tr>
+            <tr><td>Montant payé</td><td class="text-end text-success">{{ facture.montant_paye }} DZD</td></tr>
+            <tr class="table-{% if facture.reste_a_payer > 0 %}danger{% else %}success{% endif %}">
+                <td><strong>Reste à payer</strong></td>
+                <td class="text-end"><strong>{{ facture.reste_a_payer }} DZD</strong></td>
+            </tr>
+        </tbody>
+    </table>
+    {% if facture.notes %}<p class="small text-muted">{{ facture.notes }}</p>{% endif %}
+    <div class="d-flex gap-2 mt-3">
+        {% if facture.statut != 'paye' %}
+        <form method="post" action="{% url 'facturation:marquer_paye' facture.pk %}">
+            {% csrf_token %}
+            <button class="btn btn-success"><i class="bi bi-check-circle me-1"></i>Marquer payé</button>
+        </form>
+        {% endif %}
+        <a href="{% url 'facturation:liste' %}" class="btn btn-outline-secondary">Retour</a>
+    </div>
+</div>
+{% endblock %}

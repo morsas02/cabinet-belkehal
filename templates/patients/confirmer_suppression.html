@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+{% block title %}Supprimer patient{% endblock %}
+{% block content %}
+<div class="card p-4" style="max-width:400px">
+    <h5 class="text-danger"><i class="bi bi-trash me-2"></i>Confirmer la suppression</h5>
+    <p>Voulez-vous vraiment supprimer <strong>{{ patient }}</strong> ?</p>
+    <form method="post" class="d-flex gap-2">
+        {% csrf_token %}
+        <button type="submit" class="btn btn-danger">Supprimer</button>
+        <a href="{% url 'patients:liste' %}" class="btn btn-outline-secondary">Annuler</a>
+    </form>
+</div>
+{% endblock %}

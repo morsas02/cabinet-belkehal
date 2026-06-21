@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+{% block title %}{{ titre }}{% endblock %}
+{% block page_title %}{{ titre }} — {{ patient }}{% endblock %}
+
+{% block content %}
+<div class="card p-4" style="max-width:600px">
+    <form method="post">
+        {% csrf_token %}
+        <div class="row g-3">
+            <div class="col-md-6">
+                <label class="form-label">Dent concernée</label>
+                {{ form.dent }}
+            </div>
+            <div class="col-md-6">
+                <label class="form-label">Acte</label>
+                {{ form.acte }}
+            </div>
+            <div class="col-12">
+                <label class="form-label">Diagnostic *</label>
+                {{ form.diagnostic }}
+            </div>
+            <div class="col-12">
+                <label class="form-label">Traitement effectué *</label>
+                {{ form.traitement }}
+            </div>
+            <div class="col-md-4">
+                <label class="form-label">Coût (DZD)</label>
+                {{ form.cout }}
+            </div>
+        </div>
+        <div class="mt-4 d-flex gap-2">
+            <button type="submit" class="btn btn-primary"><i class="bi bi-check-circle me-1"></i>Enregistrer</button>
+            <a href="{% url 'soins:dossier' patient.pk %}" class="btn btn-outline-secondary">Annuler</a>
+        </div>
+    </form>
+</div>
+{% endblock %}
